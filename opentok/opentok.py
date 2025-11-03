@@ -241,11 +241,6 @@ class OpenTok(object):
         options[u('p2p.preference')] = media_mode.value
         options[u('archiveMode')] = archive_mode.value
         if location:
-            # validate IP address
-            try:
-                inet_aton(location)
-            except:
-                raise OpenTokException(u('Cannot create session. Location must be either None or a valid IPv4 address {0}').format(location))
             options[u('location')] = location
 
         try:
@@ -259,17 +254,6 @@ class OpenTok(object):
             dom = xmldom.parseString(response.content)
         except Exception as e:
             raise RequestError('Failed to create session: %s' % str(e))
-
-        try:
-            error = dom.getElementsByTagName('error')
-            if error:
-                error = error[0]
-                raise AuthError('Failed to create session (code=%s): %s' % (error.attributes['code'].value, error.firstChild.attributes['message'].value))
-
-            session_id = dom.getElementsByTagName('session_id')[0].childNodes[0].nodeValue
-            return Session(self, session_id, location=location, media_mode=media_mode, archive_mode=archive_mode)
-        except Exception as e:
-            raise OpenTokException('Failed to generate session: %s' % str(e))
 
     def headers(self):
         """For internal use."""
