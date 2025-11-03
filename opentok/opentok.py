@@ -52,7 +52,7 @@ class ArchiveModes(Enum):
     always = u('always')
     """The session will be automatically archived."""
 
-class OpenTok(object):
+class OpenTok():
     """Use this SDK to create tokens and interface with the server-side portion
     of the Opentok API.
     """
