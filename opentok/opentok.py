@@ -110,19 +110,9 @@ class OpenTok(object):
         # expire_time can be an integer, a datetime object, or anything else that can be coerced into an integer
         # after this block it will only be an integer
         if expire_time is not None:
-            if isinstance(expire_time, datetime):
-                expire_time = calendar.timegm(expire_time.utctimetuple())
-            else:
-                try:
-                    expire_time = int(expire_time)
-                except (ValueError, TypeError):
-                    raise OpenTokException(u('Cannot generate token, invalid expire time {0}').format(expire_time))
+            pass
         else:
             expire_time = int(time.time()) + (60*60*24) # 1 day
-
-        # validations
-        if not text_type(session_id):
-            raise OpenTokException(u('Cannot generate token, session_id was not valid {0}').format(session_id))
         if not isinstance(role, Roles):
             raise OpenTokException(u('Cannot generate token, {0} is not a valid role').format(role))
         now = int(time.time())
