@@ -7,11 +7,10 @@ class Session(object):
 
     :ivar String session_id: The session ID.
     """
+
     def __init__(self, sdk, session_id, **kwargs):
-        self.session_id = session_id
-        self.sdk = sdk
-        for key, value in kwargs.items():
-            setattr(self, key, value)
+        """TODO: Implement this function"""
+        pass
 
     def generate_token(self, **kwargs):
         """
@@ -42,4 +41,5 @@ class Session(object):
           :rtype:
             The token string.
         """
-        return self.sdk.generate_token(self.session_id, **kwargs)
+        """TODO: Implement this function"""
+        pass

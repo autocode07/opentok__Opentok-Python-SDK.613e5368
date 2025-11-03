@@ -30,6 +30,7 @@ def host():
 
 @app.route("/participant")
 def participant():
+    """TODO: Implement this function"""
     key = api_key
     session_id = session.session_id
     token = opentok.generate_token(session_id)
