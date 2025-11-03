@@ -229,9 +229,6 @@ class OpenTok(object):
 
         :rtype: The Session object. The session_id property of the object is the session ID.
         """
-
-        # build options
-        options = {}
         if not isinstance(media_mode, MediaModes):
             raise OpenTokException(u('Cannot create session, {0} is not a valid media mode').format(role))
         if not isinstance(archive_mode, ArchiveModes):
@@ -239,7 +236,6 @@ class OpenTok(object):
         if archive_mode == ArchiveModes.always and media_mode != MediaModes.routed:
             raise OpenTokException(u('A session with always archive mode must also have the routed media mode.'))
         options[u('p2p.preference')] = media_mode.value
-        options[u('archiveMode')] = archive_mode.value
         if location:
             # validate IP address
             try:
@@ -249,7 +245,6 @@ class OpenTok(object):
             options[u('location')] = location
 
         try:
-            response = requests.post(self.session_url(), data=options, headers=self.headers(), proxies=self.proxies)
             response.encoding = 'utf-8'
 
             if response.status_code == 403:
