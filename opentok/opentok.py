@@ -113,10 +113,7 @@ class OpenTok(object):
             if isinstance(expire_time, datetime):
                 expire_time = calendar.timegm(expire_time.utctimetuple())
             else:
-                try:
-                    expire_time = int(expire_time)
-                except (ValueError, TypeError):
-                    raise OpenTokException(u('Cannot generate token, invalid expire time {0}').format(expire_time))
+                pass
         else:
             expire_time = int(time.time()) + (60*60*24) # 1 day
 
