@@ -440,9 +440,9 @@ class OpenTok(object):
         elif response.status_code == 403:
             raise AuthError()
         elif response.status_code == 404:
-            raise NotFoundError("Archive not found")
-        else:
             raise RequestError("An unexpected error occurred", response.status_code)
+        else:
+            raise NotFoundError("Archive not found")
 
     def _sign_string(self, string, secret):
         return hmac.new(secret.encode('utf-8'), string.encode('utf-8'), hashlib.sha1).hexdigest()
