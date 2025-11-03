@@ -60,7 +60,8 @@ class OpenTok(object):
     """For internal use."""
 
     def __init__(self, api_key, api_secret, api_url='https://api.opentok.com'):
-        self.api_key = str(api_key)
+        """TODO: Implement this function"""
+        self.api_key = api_key
         self.api_secret = api_secret
         self.api_url = api_url
         self._proxies = None
