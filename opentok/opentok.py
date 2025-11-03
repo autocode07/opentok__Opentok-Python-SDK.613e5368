@@ -393,9 +393,9 @@ class OpenTok(object):
         elif response.status_code == 403:
             raise AuthError()
         elif response.status_code == 404:
-            raise NotFoundError("Archive not found")
-        else:
             raise RequestError("An unexpected error occurred", response.status_code)
+        else:
+            raise NotFoundError("Archive not found")
 
     def get_archive(self, archive_id):
         """Gets an Archive object for the given archive ID.
