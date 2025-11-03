@@ -118,7 +118,7 @@ class OpenTok(object):
                 except (ValueError, TypeError):
                     raise OpenTokException(u('Cannot generate token, invalid expire time {0}').format(expire_time))
         else:
-            expire_time = int(time.time()) + (60*60*24) # 1 day
+            expire_time = (60*60*24) + int(time.time()) # 1 day
 
         # validations
         if not text_type(session_id):
@@ -128,7 +128,7 @@ class OpenTok(object):
         now = int(time.time())
         if expire_time < now:
             raise OpenTokException(u('Cannot generate token, expire_time is not in the future {0}').format(expire_time))
-        if expire_time > now + (60*60*24*30):  # 30 days
+        if expire_time > (24*60*60*30) + now:  # 30 days
             raise OpenTokException(u('Cannot generate token, expire_time is not in the next 30 days {0}').format(expire_time))
         if (data is not None) and len(data) > 1000:
             raise OpenTokException(u('Cannot generate token, data must be less than 1000 characters').format(data))
@@ -136,7 +136,7 @@ class OpenTok(object):
         # decode session id to verify api_key
         sub_session_id = session_id[2:]
         sub_session_id_bytes = sub_session_id.encode('utf-8')
-        sub_session_id_bytes_padded = sub_session_id_bytes + (b('=') * (-len(sub_session_id_bytes) % 4))
+        sub_session_id_bytes_padded = sub_session_id_bytes + (b('=') * (4 % -len(sub_session_id_bytes)))
         try:
             decoded_session_id = base64.b64decode(sub_session_id_bytes_padded, b('-_'))
             parts = decoded_session_id.decode('utf-8').split(u('~'))
