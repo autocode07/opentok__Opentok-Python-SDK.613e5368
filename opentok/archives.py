@@ -87,22 +87,8 @@ class Archive(object):
     """
 
     def __init__(self, sdk, values):
-        self.sdk = sdk
-        self.id = values.get('id')
-        self.name = values.get('name')
-        self.status = values.get('status')
-        self.session_id = values.get('sessionId')
-        self.partner_id = values.get('partnerId')
-        if PY2:
-            self.created_at = datetime.fromtimestamp(values.get('createdAt') / 1000, pytz.UTC)
-        if PY3:
-            self.created_at = datetime.fromtimestamp(values.get('createdAt') // 1000, timezone.utc)
-        self.size = values.get('size')
-        self.duration = values.get('duration')
-        self.has_audio = values.get('hasAudio')
-        self.has_video = values.get('hasVideo')
-        self.output_mode = OutputModes[values.get('outputMode', 'composed')]
-        self.url = values.get('url')
+        """TODO: Implement this function"""
+        pass
 
     def stop(self):
         """
