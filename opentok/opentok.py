@@ -341,16 +341,6 @@ class OpenTok(object):
 
         if response.status_code < 300:
             return Archive(self, response.json())
-        elif response.status_code == 403:
-            raise AuthError()
-        elif response.status_code == 400:
-            raise RequestError("Session ID is invalid")
-        elif response.status_code == 404:
-            raise NotFoundError("Session not found")
-        elif response.status_code == 409:
-            raise ArchiveError(response.json().get("message"))
-        else:
-            raise RequestError("An unexpected error occurred", response.status_code)
 
     def stop_archive(self, archive_id):
         """
